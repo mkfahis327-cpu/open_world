@@ -4,6 +4,8 @@ extends CharacterBody3D
 @export var turn_speed: float = 3.0
 var route: Array[Vector3] = []
 var target_index: int = 0
+var traffic_signal: Node3D
+var travels_horizontal: bool = true
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
@@ -49,8 +51,26 @@ func _physics_process(delta: float) -> void:
         var desired_yaw := atan2(offset.x, -offset.z)
         rotation.y = rotate_toward(rotation.y, desired_yaw, turn_speed * delta)
     var forward := -global_basis.z
-    velocity.x = forward.x * cruise_speed
-    velocity.z = forward.z * cruise_speed
+    var desired_speed: float = cruise_speed
+    if is_instance_valid(traffic_signal):
+        var signal_distance := global_position.distance_to(traffic_signal.global_position)
+        if signal_distance < 14.0 and not bool(traffic_signal.call("can_pass", travels_horizontal)):
+            desired_speed = 0.0
+    for node in get_tree().get_nodes_in_group("traffic"):
+        if node == self or not is_instance_valid(node):
+            continue
+        var other := node as CharacterBody3D
+        if other == null:
+            continue
+        var relative := other.global_position - global_position
+        var ahead := relative.dot(forward)
+        var lateral := absf(relative.dot(global_basis.x))
+        if ahead > 0.0 and ahead < 9.0 and lateral < 2.2:
+            desired_speed = minf(desired_speed, maxf(0.0, other.velocity.length() - 2.0))
+    var current_speed := velocity.dot(forward)
+    var next_speed := move_toward(current_speed, desired_speed, 10.0 * delta)
+    velocity.x = forward.x * next_speed
+    velocity.z = forward.z * next_speed
     if not is_on_floor():
         velocity.y -= gravity * delta
     else:
