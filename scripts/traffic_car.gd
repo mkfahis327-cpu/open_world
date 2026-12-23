@@ -8,7 +8,6 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
     add_to_group("traffic")
-    add_to_group("vehicles")
     _build_vehicle()
 
 func _build_vehicle() -> void:
@@ -47,7 +46,7 @@ func _physics_process(delta: float) -> void:
         offset = target - global_position
         offset.y = 0.0
     if offset.length() > 0.1:
-        var desired_yaw := atan2(-offset.x, -offset.z)
+        var desired_yaw := atan2(offset.x, -offset.z)
         rotation.y = rotate_toward(rotation.y, desired_yaw, turn_speed * delta)
     var forward := -global_basis.z
     velocity.x = forward.x * cruise_speed
