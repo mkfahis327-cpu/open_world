@@ -39,7 +39,9 @@ A third-person 3D open-world action-game prototype inspired by the exploration a
 - Live district indicator and minimap with player and mission marker
 
 ## Phase 3 — Living city (initial implementation)
-- Autonomous traffic cars follow looping routes along the city road grid
+- Autonomous traffic cars follow routes along the city road grid
+- A timed traffic signal cycles horizontal and vertical right-of-way
+- Traffic vehicles slow and stop for red signals and maintain basic spacing behind other traffic
 - Pedestrian NPCs walk looping routes along selected sidewalks
 - Traffic vehicles are separate from player-drivable cars, so the vehicle-entry interaction remains reserved for parked cars
 
