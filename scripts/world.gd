@@ -268,7 +268,7 @@ func _spawn_traffic() -> void:
     ]
     for index in range(spawn_positions.size()):
         var traffic_car = TRAFFIC_SCRIPT.new()
-        traffic_car.route = road_lanes[index]
+        traffic_car.route.assign(road_lanes[index])
         traffic_car.position = spawn_positions[index]
         traffic_car.cruise_speed = 8.0 + float(index) * 1.5
         add_child(traffic_car)
@@ -284,7 +284,7 @@ func _spawn_pedestrians() -> void:
     ]
     for index in range(sidewalk_routes.size()):
         var pedestrian = PEDESTRIAN_SCRIPT.new()
-        pedestrian.route = sidewalk_routes[index]
+        pedestrian.route.assign(sidewalk_routes[index])
         pedestrian.position = sidewalk_routes[index][0]
         pedestrian.walk_speed = 1.5 + float(index % 3) * 0.25
         add_child(pedestrian)
