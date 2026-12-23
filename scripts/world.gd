@@ -27,8 +27,8 @@ class MiniMap extends Control:
             draw_line(player_point, player_point + Vector2(0, -12), Color(0.2, 0.85, 1.0), 2.0)
 
     func _world_to_map(world_position: Vector3, center: Vector2) -> Vector2:
-        var scale_x := clamp(world_position.x / map_extent, -1.0, 1.0)
-        var scale_z := clamp(world_position.z / map_extent, -1.0, 1.0)
+        var scale_x: float = clampf(world_position.x / map_extent, -1.0, 1.0)
+        var scale_z: float = clampf(world_position.z / map_extent, -1.0, 1.0)
         return center + Vector2(scale_x * (center.x - 9.0), scale_z * (center.y - 9.0))
 
 
@@ -163,7 +163,7 @@ func _add_building_windows(center: Vector3, width: float, height: float, depth: 
     window_material.metallic = 0.25
     window_material.roughness = 0.28
     var rows := int(height / 4.0)
-    var columns := max(2, int(width / 3.0))
+    var columns: int = maxi(2, int(width / 3.0))
     for row in range(1, rows):
         for column in range(columns):
             var x_offset := (float(column) - float(columns - 1) / 2.0) * (width / float(columns))
