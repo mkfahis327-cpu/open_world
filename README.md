@@ -38,10 +38,15 @@ A third-person 3D open-world action-game prototype inspired by the exploration a
 - Sky, sunlight, ambient lighting and distance fog
 - Live district indicator and minimap with player and mission marker
 
+## Phase 3 — Living city (initial implementation)
+- Autonomous traffic cars follow looping routes along the city road grid
+- Pedestrian NPCs walk looping routes along selected sidewalks
+- Traffic vehicles are separate from player-drivable cars, so the vehicle-entry interaction remains reserved for parked cars
+
 ## Roadmap
-3. Vehicle traffic, improved vehicle physics and pedestrians
-4. Combat, wanted system, police and mission framework
-5. Interiors, save/load, audio and expanded world activities
-6. Original character, vehicle and environment assets; optimization and release builds
+4. Improved traffic behavior, pedestrian variety and vehicle physics
+5. Combat, wanted system, police and mission framework
+6. Interiors, save/load, audio and expanded world activities
+7. Original character, vehicle and environment assets; optimization and release builds
 
 This remains a procedural prototype, not a finished commercial-scale open-world game. The city uses generated placeholder geometry; replace it with original or properly licensed assets as production advances.
