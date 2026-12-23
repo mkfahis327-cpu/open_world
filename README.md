@@ -1,17 +1,17 @@
 # OPEN WORLD — Godot 4
 
-A third-person 3D open-world action-game prototype inspired by the exploration and driving of classic city sandbox games such as GTA III. This is an original project with its own placeholder city and gameplay; it does not use GTA assets or branding.
+A third-person 3D open-world action-game prototype inspired by the exploration and driving of classic city sandbox games such as GTA III. This is an original project with its own procedural city and placeholder gameplay; it does not use GTA assets or branding.
 
 ## Engine
 - Godot Engine 4.3+
 - GDScript
-- 3D procedural environment (no external assets required)
+- Procedural 3D environment; no external assets required
 
 ## Run
 1. Install Godot 4.3 or newer.
 2. Clone this repository.
 3. Import the folder containing `project.godot`.
-4. Press **F6** to run the main scene or **F5** to run the project.
+4. Press **F5** to run the project.
 
 ## Controls
 | Input | Action |
@@ -23,19 +23,25 @@ A third-person 3D open-world action-game prototype inspired by the exploration a
 | Space | Jump / handbrake |
 | Esc | Release mouse cursor; click to capture |
 
-## Prototype features
-- Procedurally generated city blocks, roads, sidewalks and buildings
+## Phase 1 — Core prototype
 - Third-person player controller and follow camera
 - Drivable placeholder cars
-- Basic destination mission with a world marker
-- On-screen controls and mission HUD
-- Runtime-generated meshes and collision; no downloaded assets required
+- Basic destination mission and HUD
+- Runtime-generated meshes and collision
+
+## Phase 2 — Advanced city environment
+- Five named city districts: Downtown, Industrial, Old Town, Waterfront and Residential
+- Reworked city grid with connected roads, sidewalks and lane markings
+- Varied building blocks, facade windows and a central City Hall landmark
+- Four park spaces with trees and paths
+- Streetlight props along the road network
+- Sky, sunlight, ambient lighting and distance fog
+- Live district indicator and minimap with player and mission marker
 
 ## Roadmap
-1. Core city, player, camera and driving prototype
-2. Improved vehicle physics, traffic and pedestrians
-3. Combat, wanted system, police and mission framework
-4. Expanded districts, interiors, save/load and audio
-5. Original character, vehicle and environment assets; optimization and release builds
+3. Vehicle traffic, improved vehicle physics and pedestrians
+4. Combat, wanted system, police and mission framework
+5. Interiors, save/load, audio and expanded world activities
+6. Original character, vehicle and environment assets; optimization and release builds
 
-This is a prototype foundation, not a finished commercial-scale open-world game. Use original or properly licensed assets when expanding it.
+This remains a procedural prototype, not a finished commercial-scale open-world game. The city uses generated placeholder geometry; replace it with original or properly licensed assets as production advances.
