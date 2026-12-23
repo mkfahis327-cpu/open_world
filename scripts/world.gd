@@ -4,6 +4,7 @@ const PLAYER_SCRIPT = preload("res://scripts/player.gd")
 const CAR_SCRIPT = preload("res://scripts/car.gd")
 const TRAFFIC_SCRIPT = preload("res://scripts/traffic_car.gd")
 const PEDESTRIAN_SCRIPT = preload("res://scripts/pedestrian.gd")
+const TRAFFIC_SIGNAL_SCRIPT = preload("res://scripts/traffic_signal.gd")
 
 class MiniMap extends Control:
     var target: Node3D
@@ -41,6 +42,7 @@ var hud_label: Label
 var mission_label: Label
 var district_label: Label
 var minimap: MiniMap
+var traffic_signal: Node3D
 var city_size := 5
 var block_size := 34.0
 var road_width := 12.0
@@ -55,6 +57,7 @@ func _ready() -> void:
     _create_street_furniture()
     _spawn_player()
     _spawn_cars()
+    _spawn_traffic_signal()
     _spawn_traffic()
     _spawn_pedestrians()
     _create_mission()
@@ -253,6 +256,11 @@ func _spawn_cars() -> void:
         add_child(car)
 
 
+func _spawn_traffic_signal() -> void:
+    traffic_signal = TRAFFIC_SIGNAL_SCRIPT.new() as Node3D
+    traffic_signal.position = Vector3(0, 0, 0)
+    add_child(traffic_signal)
+
 func _spawn_traffic() -> void:
     var road_lanes := [
         [Vector3(-155, 0.25, -5.0), Vector3(155, 0.25, -5.0), Vector3(155, 0.25, -5.0), Vector3(-155, 0.25, -5.0)],
@@ -269,6 +277,8 @@ func _spawn_traffic() -> void:
     for index in range(spawn_positions.size()):
         var traffic_car = TRAFFIC_SCRIPT.new()
         traffic_car.route.assign(road_lanes[index])
+        traffic_car.traffic_signal = traffic_signal
+        traffic_car.travels_horizontal = index == 0 or index == 2
         traffic_car.position = spawn_positions[index]
         traffic_car.cruise_speed = 8.0 + float(index) * 1.5
         add_child(traffic_car)
