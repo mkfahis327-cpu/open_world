@@ -100,7 +100,7 @@ func _create_ground_and_roads() -> void:
 
 func _add_road_markings(coordinate: float, road_length: float) -> void:
     var dash_material := Color(0.82, 0.78, 0.58)
-    for n in range(-city_size * 3, city_size * 3 + 1):
+    for n in range(-city_size * 2, city_size * 2 + 1):
         var along := float(n) * 18.0
         _visual_box(Vector3(0.18, 0.025, 5.0), Vector3(coordinate, 0.105, along), dash_material, null)
         _visual_box(Vector3(5.0, 0.025, 0.18), Vector3(along, 0.11, coordinate), dash_material, null)
@@ -255,7 +255,7 @@ func _create_mission() -> void:
     mesh.bottom_radius = 1.5
     mesh.height = 0.2
     mission_marker.mesh = mesh
-    mission_marker.position = Vector3(55, 0.25, -55)
+    mission_marker.position = Vector3(0, 0.25, -102)
     var mat := StandardMaterial3D.new()
     mat.albedo_color = Color(1.0, 0.72, 0.08)
     mat.emission_enabled = true
