@@ -89,7 +89,7 @@ func _physics_process(delta: float) -> void:
     var forward := Vector3(sin(camera_yaw), 0, cos(camera_yaw))
     var right := Vector3(-forward.z, 0, forward.x)
     var direction := (right * input_dir.x + forward * input_dir.y).normalized()
-    var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+    var speed := sprint_speed if Input.is_key_pressed(KEY_SHIFT) else walk_speed
     if direction.length() > 0.01:
         velocity.x = direction.x * speed
         velocity.z = direction.z * speed
