@@ -102,7 +102,7 @@ func _spawn_player() -> void:
     add_child(player)
 
 func _spawn_cars() -> void:
-    var positions := [Vector3(4, 0.3, 2), Vector3(34, 0.3, 5), Vector3(-32, 0.3, -6), Vector3(70, 0.3, 3)]
+    var positions := [Vector3(4, 0, 2), Vector3(34, 0, 5), Vector3(-32, 0, -6), Vector3(70, 0, 3)]
     for i in range(positions.size()):
         var car := CityCar.new()
         car.set_script(CAR_SCRIPT)
