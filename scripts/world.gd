@@ -2,6 +2,8 @@ extends Node3D
 
 const PLAYER_SCRIPT = preload("res://scripts/player.gd")
 const CAR_SCRIPT = preload("res://scripts/car.gd")
+const TRAFFIC_SCRIPT = preload("res://scripts/traffic_car.gd")
+const PEDESTRIAN_SCRIPT = preload("res://scripts/pedestrian.gd")
 
 class MiniMap extends Control:
     var target: Node3D
@@ -53,6 +55,8 @@ func _ready() -> void:
     _create_street_furniture()
     _spawn_player()
     _spawn_cars()
+    _spawn_traffic()
+    _spawn_pedestrians()
     _create_mission()
     _create_hud()
 
@@ -247,6 +251,43 @@ func _spawn_cars() -> void:
         car.position = positions[i]
         car.paint = paints[i]
         add_child(car)
+
+
+func _spawn_traffic() -> void:
+    var road_lanes := [
+        [Vector3(-155, 0.25, -5.0), Vector3(155, 0.25, -5.0), Vector3(155, 0.25, -5.0), Vector3(-155, 0.25, -5.0)],
+        [Vector3(5.0, 0.25, -155), Vector3(5.0, 0.25, 155), Vector3(5.0, 0.25, 155), Vector3(5.0, 0.25, -155)],
+        [Vector3(-155, 0.25, 39.0), Vector3(155, 0.25, 39.0), Vector3(155, 0.25, 39.0), Vector3(-155, 0.25, 39.0)],
+        [Vector3(-39.0, 0.25, 155), Vector3(-39.0, 0.25, -155), Vector3(-39.0, 0.25, -155), Vector3(-39.0, 0.25, 155)]
+    ]
+    var spawn_positions := [
+        Vector3(-145, 0.25, -5.0),
+        Vector3(145, 0.25, 39.0),
+        Vector3(5.0, 0.25, -145),
+        Vector3(-39.0, 0.25, 145)
+    ]
+    for index in range(spawn_positions.size()):
+        var traffic_car = TRAFFIC_SCRIPT.new()
+        traffic_car.route = road_lanes[index]
+        traffic_car.position = spawn_positions[index]
+        traffic_car.cruise_speed = 8.0 + float(index) * 1.5
+        add_child(traffic_car)
+
+func _spawn_pedestrians() -> void:
+    var sidewalk_routes := [
+        [Vector3(-120, 0.35, -8.3), Vector3(-80, 0.35, -8.3), Vector3(-80, 0.35, -8.3), Vector3(-120, 0.35, -8.3)],
+        [Vector3(8.3, 0.35, -120), Vector3(8.3, 0.35, -80), Vector3(8.3, 0.35, -80), Vector3(8.3, 0.35, -120)],
+        [Vector3(80, 0.35, 8.3), Vector3(120, 0.35, 8.3), Vector3(120, 0.35, 8.3), Vector3(80, 0.35, 8.3)],
+        [Vector3(-8.3, 0.35, 80), Vector3(-8.3, 0.35, 120), Vector3(-8.3, 0.35, 120), Vector3(-8.3, 0.35, 80)],
+        [Vector3(-42, 0.35, -8.3), Vector3(-12, 0.35, -8.3), Vector3(-12, 0.35, -8.3), Vector3(-42, 0.35, -8.3)],
+        [Vector3(8.3, 0.35, 42), Vector3(8.3, 0.35, 12), Vector3(8.3, 0.35, 12), Vector3(8.3, 0.35, 42)]
+    ]
+    for index in range(sidewalk_routes.size()):
+        var pedestrian = PEDESTRIAN_SCRIPT.new()
+        pedestrian.route = sidewalk_routes[index]
+        pedestrian.position = sidewalk_routes[index][0]
+        pedestrian.walk_speed = 1.5 + float(index % 3) * 0.25
+        add_child(pedestrian)
 
 func _create_mission() -> void:
     mission_marker = MeshInstance3D.new()
