@@ -113,7 +113,7 @@ func _create_environment() -> void:
     sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
     sun.directional_shadow_max_distance = 180.0
     sun.directional_shadow_blend_splits = true
-    sun.light_size = 2.0
+    sun.angular_distance = 0.6
     add_child(sun)
 
 func _create_ground_and_roads() -> void:
