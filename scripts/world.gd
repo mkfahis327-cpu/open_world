@@ -249,6 +249,9 @@ func _create_tree(position: Vector3, scale_factor: float) -> void:
     trunk.position = position + Vector3(0, 1.25 * scale_factor, 0)
     trunk.material_override = _material(Color(0.28, 0.17, 0.1))
     add_child(trunk)
+    _create_tree_branch(position + Vector3(0, 1.45 * scale_factor, 0), Vector3(0.8, 0.9, 0.15), 1.8 * scale_factor, 0.12 * scale_factor)
+    _create_tree_branch(position + Vector3(0, 1.65 * scale_factor, 0), Vector3(-0.75, 0.85, -0.2), 1.7 * scale_factor, 0.11 * scale_factor)
+    _create_tree_branch(position + Vector3(0, 2.0 * scale_factor, 0), Vector3(0.15, 0.95, 0.75), 1.5 * scale_factor, 0.09 * scale_factor)
     var crown := MeshInstance3D.new()
     var crown_mesh := SphereMesh.new()
     crown_mesh.radius = 1.35 * scale_factor
@@ -261,6 +264,19 @@ func _create_tree(position: Vector3, scale_factor: float) -> void:
     foliage_material.set_shader_parameter("wind_strength", rng.randf_range(0.035, 0.085))
     crown.material_override = foliage_material
     add_child(crown)
+
+
+func _create_tree_branch(start: Vector3, direction: Vector3, length: float, radius: float) -> void:
+    var branch := MeshInstance3D.new()
+    var branch_mesh := CylinderMesh.new()
+    branch_mesh.top_radius = radius * 0.55
+    branch_mesh.bottom_radius = radius
+    branch_mesh.height = length
+    branch.mesh = branch_mesh
+    branch.position = start + direction.normalized() * length * 0.5
+    branch.quaternion = Quaternion(Vector3.UP, direction.normalized())
+    branch.material_override = _material(Color(0.25, 0.15, 0.09))
+    add_child(branch)
 
 func _create_city_hall(center: Vector3) -> void:
     _static_box("CivicPlaza", Vector3(20, 0.25, 20), center + Vector3(0, 0.1, 0), Color(0.42, 0.43, 0.41))
