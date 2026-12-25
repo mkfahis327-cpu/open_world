@@ -5,6 +5,8 @@ const CAR_SCRIPT = preload("res://scripts/car.gd")
 const TRAFFIC_SCRIPT = preload("res://scripts/traffic_car.gd")
 const PEDESTRIAN_SCRIPT = preload("res://scripts/pedestrian.gd")
 const TRAFFIC_SIGNAL_SCRIPT = preload("res://scripts/traffic_signal.gd")
+const FOLIAGE_SHADER = preload("res://shaders/foliage_wind.gdshader")
+const WATER_SHADER = preload("res://shaders/water_surface.gdshader")
 
 class MiniMap extends Control:
     var target: Node3D
@@ -53,6 +55,7 @@ func _ready() -> void:
     rng.randomize()
     _create_environment()
     _create_ground_and_roads()
+    _create_waterfront()
     _generate_city_blocks()
     _create_street_furniture()
     _spawn_player()
@@ -82,6 +85,23 @@ func _create_environment() -> void:
     env.fog_enabled = true
     env.fog_light_color = Color(0.58, 0.68, 0.76)
     env.fog_density = 0.0025
+    env.ssao_enabled = true
+    env.ssao_radius = 1.4
+    env.ssao_intensity = 1.35
+    env.ssil_enabled = true
+    env.ssil_radius = 4.0
+    env.ssil_intensity = 0.55
+    env.glow_enabled = true
+    env.glow_intensity = 0.35
+    env.glow_bloom = 0.08
+    env.adjustments_enabled = true
+    env.adjustment_brightness = 1.0
+    env.adjustment_contrast = 1.08
+    env.adjustment_saturation = 1.06
+    env.volumetric_fog_enabled = true
+    env.volumetric_fog_density = 0.012
+    env.volumetric_fog_albedo = Color(0.58, 0.68, 0.76)
+    env.volumetric_fog_length = 96.0
     world_env.environment = env
     add_child(world_env)
 
@@ -90,6 +110,10 @@ func _create_environment() -> void:
     sun.light_color = Color(1.0, 0.91, 0.78)
     sun.light_energy = 1.25
     sun.shadow_enabled = true
+    sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+    sun.directional_shadow_max_distance = 180.0
+    sun.directional_shadow_blend_splits = true
+    sun.light_size = 2.0
     add_child(sun)
 
 func _create_ground_and_roads() -> void:
@@ -111,6 +135,29 @@ func _add_road_markings(coordinate: float, road_length: float) -> void:
         var along := float(n) * 18.0
         _visual_box(Vector3(0.18, 0.025, 5.0), Vector3(coordinate, 0.105, along), dash_material, null)
         _visual_box(Vector3(5.0, 0.025, 0.18), Vector3(along, 0.11, coordinate), dash_material, null)
+
+
+func _create_waterfront() -> void:
+    var water_mesh := PlaneMesh.new()
+    water_mesh.size = Vector2(420.0, 34.0)
+    water_mesh.subdivide_width = 100
+    water_mesh.subdivide_depth = 12
+    var water_node := MeshInstance3D.new()
+    water_node.name = "ProceduralWater"
+    water_node.mesh = water_mesh
+    water_node.position = Vector3(0, 0.0, -193.0)
+    var noise := FastNoiseLite.new()
+    noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+    noise.frequency = 0.035
+    var noise_texture := NoiseTexture2D.new()
+    noise_texture.noise = noise
+    noise_texture.width = 256
+    noise_texture.height = 256
+    var water_material := ShaderMaterial.new()
+    water_material.shader = WATER_SHADER
+    water_material.set_shader_parameter("noise_texture", noise_texture)
+    water_node.material_override = water_material
+    add_child(water_node)
 
 func _generate_city_blocks() -> void:
     var palettes := [
@@ -207,7 +254,11 @@ func _create_tree(position: Vector3, scale_factor: float) -> void:
     crown_mesh.height = 2.6 * scale_factor
     crown.mesh = crown_mesh
     crown.position = position + Vector3(0, 3.0 * scale_factor, 0)
-    crown.material_override = _material(Color(0.12, 0.31 + rng.randf_range(0.0, 0.12), 0.16))
+    var foliage_material := ShaderMaterial.new()
+    foliage_material.shader = FOLIAGE_SHADER
+    foliage_material.set_shader_parameter("leaf_tint", Color(0.12, 0.31 + rng.randf_range(0.0, 0.12), 0.16, 1.0))
+    foliage_material.set_shader_parameter("wind_strength", rng.randf_range(0.035, 0.085))
+    crown.material_override = foliage_material
     add_child(crown)
 
 func _create_city_hall(center: Vector3) -> void:
