@@ -52,10 +52,12 @@ A third-person 3D open-world action-game prototype inspired by the exploration a
 - Four-split directional sun shadows with soft angular shadowing
 - Procedural waterfront with animated wave displacement and screen-space refraction
 - Procedural foliage shader with animated wind movement
+- Procedurally generated tree branches and weathered PBR building surfaces
+- Procedural noise-based surface variation and water refraction
 
 ## Visual roadmap
-- Next: weathered PBR building materials, procedural surface detail, fractal tree branches and leaf translucency
-- Later: planar/dynamic reflections, water ripples and foam, volumetric smoke, god rays, heat haze and particle effects
+- Next: richer fractal branching, leaf translucency, water ripples/foam and improved vegetation density
+- Later: planar/dynamic reflections, volumetric smoke, god rays, heat haze and particle effects
 - Advanced production targets: SDFGI/global illumination tuning, depth of field, parallax occlusion mapping, caustics, photoscanned assets and custom clearcoat/flake materials
 - Engine limitations: PCSS, per-object motion blur and physically accurate caustics require custom rendering solutions or external assets; they are not enabled by this prototype
 
