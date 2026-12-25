@@ -7,6 +7,7 @@ const PEDESTRIAN_SCRIPT = preload("res://scripts/pedestrian.gd")
 const TRAFFIC_SIGNAL_SCRIPT = preload("res://scripts/traffic_signal.gd")
 const FOLIAGE_SHADER = preload("res://shaders/foliage_wind.gdshader")
 const WATER_SHADER = preload("res://shaders/water_surface.gdshader")
+const WEATHERED_SHADER = preload("res://shaders/weathered_pbr.gdshader")
 
 class MiniMap extends Control:
     var target: Node3D
@@ -434,7 +435,15 @@ func _static_box(label: String, box_size: Vector3, pos: Vector3, color: Color) -
     var box := BoxMesh.new()
     box.size = box_size
     mesh_node.mesh = box
-    mesh_node.material_override = _material(color)
+    if label == "Building":
+        var weathered_material := ShaderMaterial.new()
+        weathered_material.shader = WEATHERED_SHADER
+        weathered_material.set_shader_parameter("base_tint", color)
+        weathered_material.set_shader_parameter("weather_tint", color.darkened(0.42))
+        weathered_material.set_shader_parameter("weather_strength", 0.2)
+        mesh_node.material_override = weathered_material
+    else:
+        mesh_node.material_override = _material(color)
     body.add_child(mesh_node)
     var collision := CollisionShape3D.new()
     var shape := BoxShape3D.new()
