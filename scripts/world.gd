@@ -114,7 +114,7 @@ func _create_environment() -> void:
     sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
     sun.directional_shadow_max_distance = 180.0
     sun.directional_shadow_blend_splits = true
-    sun.angular_distance = 0.6
+    sun.light_angular_distance = 0.6
     add_child(sun)
 
 func _create_ground_and_roads() -> void:
@@ -130,7 +130,7 @@ func _create_ground_and_roads() -> void:
         _static_box("EastWestSidewalk", Vector3(road_length, 0.24, 2.0), Vector3(0, 0.12, coordinate + 7.1), Color(0.48, 0.48, 0.44))
         _add_road_markings(coordinate, road_length)
 
-func _add_road_markings(coordinate: float, road_length: float) -> void:
+func _add_road_markings(coordinate: float, _road_length: float) -> void:
     var dash_material := Color(0.82, 0.78, 0.58)
     for n in range(-city_size * 2, city_size * 2 + 1):
         var along := float(n) * 18.0
@@ -239,25 +239,25 @@ func _create_park(center: Vector3) -> void:
     _static_box("ParkPath", Vector3(2.0, 0.08, 18.0), center + Vector3(0, 0.25, 0), Color(0.62, 0.57, 0.46))
     _static_box("ParkPath", Vector3(18.0, 0.08, 2.0), center + Vector3(0, 0.26, 0), Color(0.62, 0.57, 0.46))
 
-func _create_tree(position: Vector3, scale_factor: float) -> void:
+func _create_tree(tree_position: Vector3, scale_factor: float) -> void:
     var trunk := MeshInstance3D.new()
     var trunk_mesh := CylinderMesh.new()
     trunk_mesh.top_radius = 0.18 * scale_factor
     trunk_mesh.bottom_radius = 0.28 * scale_factor
     trunk_mesh.height = 2.5 * scale_factor
     trunk.mesh = trunk_mesh
-    trunk.position = position + Vector3(0, 1.25 * scale_factor, 0)
+    trunk.position = tree_position + Vector3(0, 1.25 * scale_factor, 0)
     trunk.material_override = _material(Color(0.28, 0.17, 0.1))
     add_child(trunk)
-    _create_tree_branch(position + Vector3(0, 1.45 * scale_factor, 0), Vector3(0.8, 0.9, 0.15), 1.8 * scale_factor, 0.12 * scale_factor)
-    _create_tree_branch(position + Vector3(0, 1.65 * scale_factor, 0), Vector3(-0.75, 0.85, -0.2), 1.7 * scale_factor, 0.11 * scale_factor)
-    _create_tree_branch(position + Vector3(0, 2.0 * scale_factor, 0), Vector3(0.15, 0.95, 0.75), 1.5 * scale_factor, 0.09 * scale_factor)
+    _create_tree_branch(tree_position + Vector3(0, 1.45 * scale_factor, 0), Vector3(0.8, 0.9, 0.15), 1.8 * scale_factor, 0.12 * scale_factor)
+    _create_tree_branch(tree_position + Vector3(0, 1.65 * scale_factor, 0), Vector3(-0.75, 0.85, -0.2), 1.7 * scale_factor, 0.11 * scale_factor)
+    _create_tree_branch(tree_position + Vector3(0, 2.0 * scale_factor, 0), Vector3(0.15, 0.95, 0.75), 1.5 * scale_factor, 0.09 * scale_factor)
     var crown := MeshInstance3D.new()
     var crown_mesh := SphereMesh.new()
     crown_mesh.radius = 1.35 * scale_factor
     crown_mesh.height = 2.6 * scale_factor
     crown.mesh = crown_mesh
-    crown.position = position + Vector3(0, 3.0 * scale_factor, 0)
+    crown.position = tree_position + Vector3(0, 3.0 * scale_factor, 0)
     var foliage_material := ShaderMaterial.new()
     foliage_material.shader = FOLIAGE_SHADER
     foliage_material.set_shader_parameter("leaf_tint", Color(0.12, 0.31 + rng.randf_range(0.0, 0.12), 0.16, 1.0))
@@ -297,17 +297,17 @@ func _create_street_furniture() -> void:
             _create_lamp(Vector3(along, 0, z - 8.3))
             _create_lamp(Vector3(along, 0, z + 8.3))
 
-func _create_lamp(position: Vector3) -> void:
+func _create_lamp(lamp_position: Vector3) -> void:
     var pole := MeshInstance3D.new()
     var pole_mesh := CylinderMesh.new()
     pole_mesh.top_radius = 0.07
     pole_mesh.bottom_radius = 0.1
     pole_mesh.height = 5.0
     pole.mesh = pole_mesh
-    pole.position = position + Vector3(0, 2.5, 0)
+    pole.position = lamp_position + Vector3(0, 2.5, 0)
     pole.material_override = _material(Color(0.16, 0.18, 0.2), 0.7)
     add_child(pole)
-    _visual_box(Vector3(0.55, 0.16, 0.55), position + Vector3(0, 5.0, 0), Color(1.0, 0.78, 0.38), null)
+    _visual_box(Vector3(0.55, 0.16, 0.55), lamp_position + Vector3(0, 5.0, 0), Color(1.0, 0.78, 0.38), null)
 
 func _spawn_player() -> void:
     player = PLAYER_SCRIPT.new() as CityPlayer
